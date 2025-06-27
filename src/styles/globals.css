@@ -20,40 +20,18 @@
   --chart-5: #f4a462;
 }
 
-@media (prefers-color-scheme: dark) {
-  .dark {
-    --background: var(--color-deep-navy);
-    --foreground: var(--color-light);
-    --card: var(--color-deep-navy);
-    --card-foreground: var(--color-light);
-    --popover: var(--color-deep-navy);
-    --popover-foreground: var(--color-light);
-    --primary: var(--color-light);
-    --primary-foreground: var(--color-slate-dark);
-    --secondary: var(--color-slate-dark);
-    --secondary-foreground: var(--color-light);
-    --muted: var(--color-slate-dark);
-    --muted-foreground: var(--color-muted-text);
-    --accent: var(--color-slate-dark);
-    --accent-foreground: var(--color-light);
-    --destructive: #7f1d1d; /* dark red for dark mode */
-    --destructive-foreground: var(--color-light);
-    --border: var(--color-slate-dark);
-    --input: var(--color-slate-dark);
-    --ring: #cbd5e1; /* softened ring color for dark mode */
-    --chart-1: var(--chart-1);
-    --chart-2: var(--chart-2);
-    --chart-3: var(--chart-3);
-    --chart-4: var(--chart-4);
-    --chart-5: var(--chart-5);
-  }
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 }
+
+
+@media (prefers-color-scheme: dark) {
+
+  
+}
+
 
 @layer base {
   :root {
@@ -77,6 +55,33 @@
     --input: var(--color-border);
     --ring: var(--color-deep-navy);
     --radius: 0.5rem;
+    --chart-1: var(--chart-1);
+    --chart-2: var(--chart-2);
+    --chart-3: var(--chart-3);
+    --chart-4: var(--chart-4);
+    --chart-5: var(--chart-5);
+  }
+
+  .dark {
+    --background: var(--color-deep-navy);
+    --foreground: var(--color-light);
+    --card: var(--color-deep-navy);
+    --card-foreground: var(--color-light);
+    --popover: var(--color-deep-navy);
+    --popover-foreground: var(--color-light);
+    --primary: var(--color-light);
+    --primary-foreground: var(--color-slate-dark);
+    --secondary: var(--color-slate-dark);
+    --secondary-foreground: var(--color-light);
+    --muted: var(--color-slate-dark);
+    --muted-foreground: var(--color-muted-text);
+    --accent: var(--color-slate-dark);
+    --accent-foreground: var(--color-light);
+    --destructive: #7f1d1d;
+    --destructive-foreground: var(--color-light);
+    --border: var(--color-slate-dark);
+    --input: var(--color-slate-dark);
+    --ring: #cbd5e1;
     --chart-1: var(--chart-1);
     --chart-2: var(--chart-2);
     --chart-3: var(--chart-3);
