@@ -1,3 +1,4 @@
+import { useUser } from '@auth0/nextjs-auth0/client';
 import { createContext, useContext, useReducer } from 'react';
 
 const AppContext = createContext();
@@ -23,10 +24,15 @@ function reducer(state, action) {
 }
 
 export function AppProvider({ children }) {
+  const {user,isLoading} = useUser()
   const [state, dispatch] = useReducer(reducer, initialState);
 
   return (
-    <AppContext.Provider value={{ state, dispatch }}>
+    <AppContext.Provider value={{ 
+      state,dispatch,
+      user,
+      isLoading 
+      }}>
       {children}
     </AppContext.Provider>
   );
