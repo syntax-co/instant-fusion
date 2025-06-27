@@ -1,0 +1,36 @@
+import { useAppContext } from "@/context/app-context";
+import WaveForm from "./loaders/waveform";
+import { useEffect } from "react";
+import { useState } from "react";
+
+
+
+const UserCheck = ({children}) => {
+
+    const {user,changePage} = useAppContext()
+    const [dislay,setDisplay] = useState(false)
+
+    useEffect(() => {
+        
+        if (!user) {
+            setTimeout(() => {
+                changePage('/api/auth/login')
+            }, 2000);
+        } else {
+            setTimeout(() => {
+                setDisplay(true)
+            }, 2000);
+        }
+
+    }, []);
+
+    return (
+        dislay?
+        <>
+        {children}
+        </>:
+        <WaveForm />
+    );
+}
+ 
+export default UserCheck;
