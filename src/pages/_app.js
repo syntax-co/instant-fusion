@@ -5,10 +5,10 @@ import {UserProvider} from '@auth0/nextjs-auth0/client'
 
 export default function App({ Component, pageProps }) {
   return(
-    <AppProvider>
     <UserProvider>
+    <AppProvider>
       <Component {...pageProps} />
-    </UserProvider>
     </AppProvider>
+    </UserProvider>
   );
 }
