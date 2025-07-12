@@ -34,6 +34,13 @@ export function AppProvider({ children }) {
     router.push(path)
   }
 
+  const handleLogin = () => {
+    changePage('/api/auth/login?returnTo=/dashboard')
+  }
+
+  const handleLogOut = () => {
+    changePage('/api/auth/logout?returnTo=/')
+  }
 
 
   return (
@@ -41,7 +48,7 @@ export function AppProvider({ children }) {
       state,dispatch,
       user,
       isLoading,
-      changePage
+      changePage,handleLogin,handleLogOut
       }}>
       {children}
     </AppContext.Provider>

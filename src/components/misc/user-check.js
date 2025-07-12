@@ -8,7 +8,6 @@ import { useRouter } from "next/router";
 
 const UserCheck = ({children}) => {
 
-    const router = useRouter()
     const {user,changePage} = useAppContext()
     const [dislay,setDisplay] = useState(false)
 
