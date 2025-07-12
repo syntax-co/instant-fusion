@@ -8,7 +8,7 @@ import { useRouter } from "next/router";
 
 const UserCheck = ({children}) => {
 
-    const {user,changePage} = useAppContext()
+    const {user,isLoading,changePage} = useAppContext()
     const [dislay,setDisplay] = useState(false)
 
 
@@ -18,17 +18,19 @@ const UserCheck = ({children}) => {
 
     useEffect(() => {
         
-        if (!user) {
-            setTimeout(() => {
-                changePage('/api/auth/login')
-            }, 2000);
-        } else {
-            setTimeout(() => {
-                setDisplay(true)
-            }, 2000);
+        if (!isLoading) {
+            if (!user) {
+                setTimeout(() => {
+                    changePage('/api/auth/login')
+                }, 2000);
+            } else {
+                setTimeout(() => {
+                    setDisplay(true)
+                }, 2000);
+            }
         }
 
-    }, []);
+    }, [user,isLoading]);
 
     return (
         dislay?
