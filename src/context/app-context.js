@@ -1,4 +1,5 @@
 import { useUser } from '@auth0/nextjs-auth0/client';
+import { useRouter } from 'next/router';
 import { createContext, useContext, useReducer } from 'react';
 
 const AppContext = createContext();
@@ -24,14 +25,23 @@ function reducer(state, action) {
 }
 
 export function AppProvider({ children }) {
+  
+  const router = useRouter()
   const {user,isLoading} = useUser()
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  const changePage = (path) => {
+    router.push(path)
+  }
+
+
 
   return (
     <AppContext.Provider value={{ 
       state,dispatch,
       user,
-      isLoading 
+      isLoading,
+      changePage
       }}>
       {children}
     </AppContext.Provider>
