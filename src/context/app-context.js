@@ -4,31 +4,31 @@ import { createContext, useContext, useReducer } from 'react';
 
 const AppContext = createContext();
 
-const initialState = {
-  user: null,
-  isLoading: false,
-  theme: 'dark', // or 'dark'
-};
+const sendToTheGiver = async (command, data, opts = {}) => {
+  const endpoint = process.env.NEXT_PUBLIC_BACKEND_URL + '/command';
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(opts.headers || {}),
+    },
+    body: JSON.stringify({ command, data }),
+    signal: opts.signal,
+    ...opts.fetch,
+  });
 
-
-function reducer(state, action) {
-  switch (action.type) {
-    case 'SET_USER':
-      return { ...state, user: action.payload };
-    case 'SET_LOADING':
-      return { ...state, isLoading: action.payload };
-    case 'TOGGLE_THEME':
-      return { ...state, theme: state.theme === 'light' ? 'dark' : 'light' };
-    default:
-      return state;
+  if (!res.ok) {
+    const text = await res.text().catch(() => res.statusText);
+    throw new Error(`the-giver error ${res.status}: ${text}`);
   }
-}
+
+  return (await res.json()).response;
+};
 
 export function AppProvider({ children }) {
   
   const router = useRouter()
   const {user,isLoading} = useUser()
-  const [state, dispatch] = useReducer(reducer, initialState);
 
   const changePage = (path) => {
     router.push(path)
@@ -44,10 +44,8 @@ export function AppProvider({ children }) {
 
 
   return (
-    <AppContext.Provider value={{ 
-      state,dispatch,
-      user,
-      isLoading,
+    <AppContext.Provider value={{
+      user,isLoading,
       changePage,handleLogin,handleLogOut
       }}>
       {children}
